@@ -1,0 +1,82 @@
+<resources>
+    <string name="app_name">Cata-SP</string>
+    <string name="app_subtitle">Coleta urbana de resíduos</string>
+    <string name="hero_location">São Paulo · SP</string>
+    <string name="hero_headline">Descubra quando o Cata-Bagulho passa na sua rua.</string>
+    <string name="hero_sub">Consulte o cronograma de coleta de resíduos volumosos da sua região.</string>
+    <string name="form_title">Buscar cronograma</string>
+    <string name="label_region">Região *</string>
+    <string name="hint_region_spinner">Inserir a região</string>
+    <string name="hint_region">Escolha a zona correspondente ao seu endereço</string>
+    <string name="label_cep">CEP *</string>
+    <string name="hint_cep">Somente números — ex: 01310-100</string>
+    <string name="btn_consult">Consultar Cronograma</string>
+    <string name="validation_error">Insira o CEP e a Região para iniciar a consulta</string>
+    <string name="validation_error_alert">Atenção: Preencha a Região e o CEP corretamente!</string>
+    <string name="chip_free">Gratuito</string>
+    <string name="chip_no_registration">Sem cadastro</string>
+    <string name="chip_updated">Dados atualizados</string>
+    <string name="section_how_it_works">Como funciona</string>
+    <string name="step_1_text">Selecione sua zona e informe o CEP do endereço desejado.</string>
+    <string name="step_2_text">Consulte as datas em que o caminhão passará na sua rua.</string>
+    <string name="step_3_text">Deixe os itens na calçada no dia e horário indicados.</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_calendar">Agenda</string>
+    <string name="nav_about">Sobre</string>
+
+    <string-array name="regions">
+        <item>Zona Norte</item>
+        <item>Zona Sul</item>
+        <item>Zona Leste</item>
+        <item>Zona Oeste</item>
+        <item>Centro</item>
+    </string-array>
+
+    <!-- View Activity Strings -->
+    <string name="title_result">Resultado</string>
+    <string name="subtitle_result">Cronograma encontrado</string>
+    <string name="banner_title">Cronograma encontrado!</string>
+    <string name="banner_sub">Zona Norte · CEP 02010-000</string>
+    <string name="label_confirmed_address">Endereço confirmado</string>
+    <string name="sample_street">Rua Exemplo, 123</string>
+    <string name="sample_neighborhood">Bairro Santana · Zona Norte</string>
+    <string name="sample_cep">CEP 02010-000</string>
+    <string name="label_next_collections">Próximas coletas</string>
+    <string name="sample_month">Maio de 2025</string>
+    <string name="badge_dates_count">2 datas</string>
+    <string name="tag_next">Próxima</string>
+    <string name="label_operation_details">Detalhes da operação</string>
+    <string name="label_schedule">Horário</string>
+    <string name="value_schedule">A partir das 07h00</string>
+    <string name="label_shift">Turno</string>
+    <string name="value_shift">Diurno</string>
+    <string name="label_frequency">Frequência</string>
+    <string name="value_frequency">Mensal</string>
+    <string name="btn_new_search">Fazer nova consulta</string>
+
+    <!-- Empty State Strings -->
+    <string name="banner_waiting">Aguardando consulta...</string>
+    <string name="banner_waiting_sub">Selecione sua região na tela inicial</string>
+    <string name="empty_address">Nenhum endereço selecionado</string>
+    <string name="empty_info">---</string>
+    <string name="empty_date">Aguardando busca</string>
+
+    <!-- About Activity Strings -->
+    <string name="title_about">Sobre</string>
+    <string name="subtitle_about">Informações do projeto</string>
+    <string name="about_project_title">O Projeto: Cata-Bagulho SP</string>
+    <string name="about_what_we_do_title">O que fazemos</string>
+    <string name="about_what_we_do_text">O Cata-Bagulho SP é uma plataforma centralizada que oferece um calendário detalhado e interativo das operações de coleta de itens inservíveis nas cinco regiões da capital paulista (Norte, Sul, Leste, Oeste e Centro). O app notifica os usuários sobre as datas e horários em que o caminhão passará em sua rua, permitindo que o descarte de móveis velhos, eletrodomésticos quebrados e restos de madeira seja feito de forma planejada e correta.</string>
+    <string name="about_why_title">Por que decidimos criar este app?</string>
+    <string name="about_why_text">A cidade de São Paulo é imensa e a informação sobre a zeladoria urbana muitas vezes fica dispersa ou de difícil acesso para o cidadão comum. Percebemos que muitos descartes irregulares em calçadas e córregos acontecem não por má vontade, mas por falta de informação sobre o cronograma oficial. Decidimos criar esta ferramenta para preencher a lacuna entre o serviço público e o morador, utilizando a tecnologia para tornar a cidade mais limpa e organizada.</string>
+    <string name="about_utility_title">Qual a utilidade do projeto?</string>
+    <string name="about_utility_intro">O impacto do nosso app vai além da conveniência individual; ele foca no bem-estar coletivo e na sustentabilidade:</string>
+    <string name="about_utility_1_title">Prevenção de Enchentes:</string>
+    <string name="about_utility_1_text">Ao evitar que móveis e entulhos sejam jogados em vias públicas, reduzimos a obstrução de bueiros e o assoreamento de rios.</string>
+    <string name="about_utility_2_title">Saúde Pública:</string>
+    <string name="about_utility_2_text">O descarte correto impede o acúmulo de lixo que serve de criadouro para insetos e roedores.</string>
+    <string name="about_utility_3_title">Facilidade para o Cidadão:</string>
+    <string name="about_utility_3_text">O usuário não precisa mais procurar em diários oficiais ou sites complexos; a informação chega até ele de forma simples e visual.</string>
+    <string name="about_utility_4_title">Consciência Urbana:</string>
+    <string name="about_utility_4_text">Estimulamos uma cultura de cuidado com o próprio bairro e com o espaço público.</string>
+</resources>

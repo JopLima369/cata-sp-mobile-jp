@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="primary">#1B5E20</color>
+    <color name="primary_dark">#1B5E20</color>
+    <color name="primary_medium">#2E7D32</color>
+    <color name="primary_light">#A5D6A7</color>
+    <color name="background">#F0F4F0</color>
+    <color name="text_primary">#1B2A1C</color>
+    <color name="text_secondary">#546E7A</color>
+    <color name="text_hint">#90A4AE</color>
+    <color name="divider">#ECEFF1</color>
+    <color name="hero_gradient_start">#2E7D32</color>
+    <color name="hero_gradient_end">#43A047</color>
+    <color name="chip_background">#E8F5E9</color>
+    <color name="chip_border">#C8E6C9</color>
+
+    <!-- Additional Colors for View Screen -->
+    <color name="blue_light">#E3F2FD</color>
+    <color name="blue_dark">#1565C0</color>
+    <color name="orange_light">#FFF3E0</color>
+    <color name="orange_dark">#E65100</color>
+    <color name="grey_border">#CFD8DC</color>
+    <color name="grey_bg">#F8F9FA</color>
+    <color name="cep_badge_bg">#F1F8E9</color>
+    <color name="cep_badge_text">#558B2F</color>
+    <color name="cep_badge_border">#DCEDC8</color>
+</resources>
