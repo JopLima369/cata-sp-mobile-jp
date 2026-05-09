@@ -64,18 +64,12 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_item_tag"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_icon_circle"
-        android:backgroundTint="@color/primary_medium"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="3dp"
-        android:text="@string/tag_next"
-        android:textColor="@color/white"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:textAllCaps="true"
-        android:visibility="gone" />
+    <ImageView
+        android:id="@+id/iv_item_arrow"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:rotation="180"
+        android:src="@drawable/ic_back"
+        app:tint="@color/text_hint"
+        tools:ignore="ContentDescription" />
 </LinearLayout>

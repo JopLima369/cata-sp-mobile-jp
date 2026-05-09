@@ -24,6 +24,11 @@
     <string name="nav_calendar">Agenda</string>
     <string name="nav_about">Sobre</string>
 
+    <!-- Loading Dialog Strings -->
+    <string name="loading_initial">Consultando dados...</string>
+    <string name="loading_wait">Aguarde</string>
+    <string name="loading_finalizing">Finalizando</string>
+
     <string-array name="regions">
         <item>Zona Norte</item>
         <item>Zona Sul</item>

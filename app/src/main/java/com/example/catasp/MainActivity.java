@@ -2,6 +2,10 @@ package com.example.catasp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
@@ -9,6 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -28,6 +33,10 @@ public class MainActivity extends AppCompatActivity {
     // TESTE: Se 10.0.2.2 não funcionar, troque pelo seu IP do ipconfig (ex: "http://192.168.1.15:8000/")
     private static final String API_URL = "http://10.0.2.2:8000/";
     private ApiService apiService;
+    private AlertDialog loadingDialog;
+    private TextView tvLoadingMessage; // Referência direta para facilitar atualização
+    private final Handler loadingHandler = new Handler(Looper.getMainLooper());
+    private Runnable loadingRunnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,6 +85,9 @@ public class MainActivity extends AppCompatActivity {
                 // Mapear região para o formato da API (ex: "Zona Norte" -> "zona-norte")
                 String apiRegion = region.toLowerCase().replace(" ", "-");
 
+                // Mostrar tela de carregamento
+                showLoadingDialog();
+
                 // Chamar API
                 btnConsult.setEnabled(false);
                 btnConsult.setText("Consultando...");
@@ -83,27 +95,36 @@ public class MainActivity extends AppCompatActivity {
                 apiService.getCollectionSchedule(apiRegion, cep).enqueue(new Callback<CollectionResponse>() {
                     @Override
                     public void onResponse(Call<CollectionResponse> call, Response<CollectionResponse> response) {
-                        btnConsult.setEnabled(true);
-                        btnConsult.setText(R.string.btn_consult);
-
-                        if (response.isSuccessful() && response.body() != null) {
-                            android.util.Log.d("API_SUCCESS", "Dados recebidos: " + response.body().endereco.logradouro);
-                            Intent intent = new Intent(MainActivity.this, ViewActivity.class);
-                            intent.putExtra("SEARCH_PERFORMED", true);
-                            intent.putExtra("COLLECTION_DATA", response.body());
-                            startActivity(intent);
-                        } else {
-                            String errorMsg = "Erro na API: " + response.code();
-                            if (response.code() == 404) {
-                                errorMsg = "Cronograma não encontrado para este CEP";
-                            }
-                            android.util.Log.e("API_ERROR", "Código: " + response.code());
-                            Toast.makeText(MainActivity.this, errorMsg, Toast.LENGTH_LONG).show();
+                        // Quando os dados carregam, mostra "Finalizando" antes de fechar
+                        if (tvLoadingMessage != null) {
+                            tvLoadingMessage.setText(R.string.loading_finalizing);
                         }
+
+                        loadingHandler.postDelayed(() -> {
+                            dismissLoadingDialog();
+                            btnConsult.setEnabled(true);
+                            btnConsult.setText(R.string.btn_consult);
+
+                            if (response.isSuccessful() && response.body() != null) {
+                                android.util.Log.d("API_SUCCESS", "Dados recebidos: " + response.body().endereco.logradouro);
+                                Intent intent = new Intent(MainActivity.this, ViewActivity.class);
+                                intent.putExtra("SEARCH_PERFORMED", true);
+                                intent.putExtra("COLLECTION_DATA", response.body());
+                                startActivity(intent);
+                            } else {
+                                String errorMsg = "Erro na API: " + response.code();
+                                if (response.code() == 404) {
+                                    errorMsg = "Cronograma não encontrado para este CEP";
+                                }
+                                android.util.Log.e("API_ERROR", "Código: " + response.code());
+                                Toast.makeText(MainActivity.this, errorMsg, Toast.LENGTH_LONG).show();
+                            }
+                        }, 800); // Aguarda 800ms para o usuário ler "Finalizando"
                     }
 
                     @Override
                     public void onFailure(Call<CollectionResponse> call, Throwable t) {
+                        dismissLoadingDialog();
                         btnConsult.setEnabled(true);
                         btnConsult.setText(R.string.btn_consult);
                         android.util.Log.e("API_FAILURE", "Erro: " + t.getMessage());
@@ -142,5 +163,45 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    private void showLoadingDialog() {
+        if (loadingDialog != null && loadingDialog.isShowing()) return;
+
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_loading, null);
+        tvLoadingMessage = dialogView.findViewById(R.id.tv_loading_message);
+
+        loadingDialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .setCancelable(false)
+                .create();
+
+        if (loadingDialog.getWindow() != null) {
+            loadingDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        loadingDialog.show();
+
+        // Lógica de troca de mensagens (apenas o passo intermediário agora)
+        loadingRunnable = new Runnable() {
+            @Override
+            public void run() {
+                if (loadingDialog == null || !loadingDialog.isShowing()) return;
+                if (tvLoadingMessage != null) {
+                    tvLoadingMessage.setText(R.string.loading_wait);
+                }
+            }
+        };
+        loadingHandler.postDelayed(loadingRunnable, 2500);
+    }
+
+    private void dismissLoadingDialog() {
+        if (loadingDialog != null && loadingDialog.isShowing()) {
+            loadingDialog.dismiss();
+        }
+        tvLoadingMessage = null;
+        if (loadingHandler != null && loadingRunnable != null) {
+            loadingHandler.removeCallbacks(loadingRunnable);
+        }
     }
 }
