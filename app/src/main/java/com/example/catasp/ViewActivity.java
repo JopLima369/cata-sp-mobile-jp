@@ -213,7 +213,7 @@ public class ViewActivity extends AppCompatActivity {
             TextView tvMonth = itemView.findViewById(R.id.tv_item_month);
             TextView tvFullDate = itemView.findViewById(R.id.tv_item_full_date);
             TextView tvWeekday = itemView.findViewById(R.id.tv_item_weekday);
-            TextView tvTag = itemView.findViewById(R.id.tv_item_tag);
+            ImageView ivArrow = itemView.findViewById(R.id.iv_item_arrow);
             View bubble = itemView.findViewById(R.id.date_bubble);
 
             // Define a data completa (ex: 15/05/2026)
@@ -235,14 +235,14 @@ public class ViewActivity extends AppCompatActivity {
                 bubble.setBackgroundTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary_medium)));
                 tvDay.setTextColor(ContextCompat.getColor(this, R.color.white));
                 tvMonth.setTextColor(ContextCompat.getColor(this, R.color.primary_light));
-                tvTag.setVisibility(View.VISIBLE);
+                ivArrow.setImageTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary_medium)));
             } else {
                 // Garantir estilo neutro para os outros (importante na reciclagem manual)
                 itemView.setBackgroundTintList(null);
                 bubble.setBackgroundTintList(null);
                 tvDay.setTextColor(ContextCompat.getColor(this, R.color.text_primary));
                 tvMonth.setTextColor(ContextCompat.getColor(this, R.color.text_hint));
-                tvTag.setVisibility(View.GONE);
+                ivArrow.setImageTintList(android.content.res.ColorStateList.valueOf(ContextCompat.getColor(this, R.color.text_hint)));
             }
 
             container.addView(itemView);
