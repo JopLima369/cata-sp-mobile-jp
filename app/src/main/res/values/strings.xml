@@ -84,4 +84,48 @@
     <string name="about_utility_3_text">O usuário não precisa mais procurar em diários oficiais ou sites complexos; a informação chega até ele de forma simples e visual.</string>
     <string name="about_utility_4_title">Consciência Urbana:</string>
     <string name="about_utility_4_text">Estimulamos uma cultura de cuidado com o próprio bairro e com o espaço público.</string>
+
+    <!--  Quiz Resources  -->
+
+    <!-- Start Screen -->
+    <string name="hero_title">Descubra seu conhecimento sobre Sustentabilidade.</string>
+    <string name="hero_subtitle">Teste seus conhecimentos com 5 perguntas desafiadoras sobre temas ambientais importantes.</string>
+    <string name="start_quiz_title">Pronto para começar?</string>
+    <string name="start_quiz_description">Responda 5 perguntas sobre sustentabilidade e descubra seu nível de conhecimento. Leva apenas alguns minutos!</string>
+    <string name="start_button">Iniciar Quiz</string>
+    <string name="select_region">Selecione sua Região</string>
+
+    <!-- Regions -->
+    <string-array name="regions_array">
+        <item>Zona Norte</item>
+        <item>Zona Sul</item>
+        <item>Zona Leste</item>
+        <item>Zona Oeste</item>
+        <item>Centro</item>
+    </string-array>
+
+    <!-- Info Chips -->
+    <string name="info_free">Gratuito</string>
+    <string name="info_5_questions">5 perguntas</string>
+    <string name="info_instant_results">Resultados instantâneos</string>
+
+    <!-- Quiz Screen -->
+    <string name="quiz_title">Quiz</string>
+    <string name="question_label">PERGUNTA</string>
+    <string name="options_label">OPÇÕES</string>
+    <string name="next_button">Próxima</string>
+    <string name="finish_button">Finalizar</string>
+
+    <!-- Results Screen -->
+    <string name="results_title">Resultado</string>
+    <string name="results_subtitle">Seu desempenho</string>
+    <string name="quiz_completed">Quiz Completo!</string>
+    <string name="results_loaded">Seus resultados foram calculados</string>
+    <string name="your_score">Sua Pontuação</string>
+    <string name="perfect_score">Excelente trabalho!</string>
+    <string name="retake_button">Refazer Quiz</string>
+    <string name="home_button">Tela Inicial</string>
+
+    <string name="quiz_card_title">Teste seus conhecimentos!</string>
+    <string name="quiz_card_description">Responda nosso quiz sobre sustentabilidade</string>
 </resources>
