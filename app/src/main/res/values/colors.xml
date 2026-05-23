@@ -26,4 +26,29 @@
     <color name="cep_badge_bg">#F1F8E9</color>
     <color name="cep_badge_text">#558B2F</color>
     <color name="cep_badge_border">#DCEDC8</color>
+
+    <!-- Primary Green Colors -->
+    <color name="primary_lighter">#66BB6A</color>
+    <color name="primary_lightest">#A5D6A7</color>
+
+    <!-- Neutrals -->
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_lighter">#F9FBE7</color>
+    <color name="surface">#FAFAFA</color>
+    <color name="card_white">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_dark">#1B2A1C</color>
+    <color name="text_tertiary">#78909C</color>
+    <color name="text_light">#90A4AE</color>
+    <color name="text_disabled">#BDBDBD</color>
+
+    <!-- Accents -->
+    <color name="green_accent">#E8F5E9</color>
+    <color name="green_accent_border">#C8E6C9</color>
+    <color name="success_color">#2E7D32</color>
+
+    <!-- Status -->
+    <color name="error_red">#C62828</color>
+
 </resources>

@@ -163,6 +163,12 @@ public class MainActivity extends AppCompatActivity {
             }
             return false;
         });
+
+        // Configuração do botão do Quiz
+        MaterialButton btnGoToQuiz = findViewById(R.id.btn_go_to_quiz);
+        btnGoToQuiz.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, StartQuizActivity.class));
+        });
     }
 
     private void showLoadingDialog() {
